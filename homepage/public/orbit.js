@@ -7,19 +7,21 @@ const context = canvas.getContext('2d');
 if (context) {
   const motionButton = document.querySelector('.motion');
   const motionLabel = document.querySelector('.motion-label');
-  const controls = document.querySelector('.instrument-controls');
-  const shapeButtons = Array.from(document.querySelectorAll('.shape-options button'));
+  const shapeTrigger = document.querySelector('.shape-trigger');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const turn = 2 * Math.PI;
   const rows = 132;
   const columns = 22;
   const count = rows * columns;
-  const colorBands = ['#576bcb3f', '#667ee761', '#7792fd80', '#83a5ff9a', '#98b7ffb0', '#b0ceffcf', '#c5dfffec'];
+  const colorBands = ['#77777736', '#90909058', '#a6a6a673', '#b9b9b990', '#cececeb0', '#e0e0e0cf', '#f2f2f2ec'];
   const points = new Float32Array(count * 3);
   const origin = new Float32Array(points.length);
   const projected = new Float32Array(points.length);
-  const shapeFunctions = [orbit, pulse, crystal];
-  const shapes = shapeFunctions.map(sample);
+  const shapes = [
+    { name: '轨环', vertices: sample(orbit) },
+    { name: '脉冲', vertices: sample(pulse) },
+    { name: '晶体', vertices: sample(crystal) },
+  ];
   const segments = [];
   const buckets = colorBands.map(() => []);
   const stars = Array.from({ length: 74 }, (_, index) => ({
@@ -93,19 +95,16 @@ if (context) {
     return vertices;
   }
 
-  function selectShape(index) {
-    if (index === activeShape) return;
+  function cycleShape() {
     origin.set(points);
-    activeShape = index;
+    activeShape = (activeShape + 1) % shapes.length;
     morphStart = paused ? -Infinity : sceneTime;
-    shapeButtons.forEach((button, position) => {
-      button.setAttribute('aria-pressed', String(position === index));
-    });
+    shapeTrigger.setAttribute('aria-label', `切换图形，当前为${shapes[activeShape].name}`);
     if (paused) render();
   }
 
   function drawStars() {
-    context.fillStyle = '#b7ceff';
+    context.fillStyle = '#bfbfbf';
     for (const star of stars) {
       context.globalAlpha = star.glow * (.76 + .23 * Math.sin(sceneTime * .8 + star.x * 24));
       context.fillRect(star.x * width + tilt.x * 9, star.y * height + tilt.y * 9, star.size, star.size);
@@ -117,7 +116,7 @@ if (context) {
     if (!width || !height) return;
     const progress = Math.min(1, (sceneTime - morphStart) / .85);
     const ease = progress * progress * (3 - 2 * progress);
-    const shape = shapes[activeShape];
+    const shape = shapes[activeShape].vertices;
     const scale = Math.min(width * .29, height * .32);
     const yaw = .32 * Math.sin(sceneTime * .52) + tilt.x * .5;
     const pitch = -.24 + .16 * Math.sin(sceneTime * .38) - tilt.y * .48;
@@ -161,7 +160,7 @@ if (context) {
       context.stroke();
     });
 
-    context.fillStyle = '#d8e8ff';
+    context.fillStyle = '#eeeeee';
     for (let index = 0; index < count; index += 37) {
       const i = index * 3;
       const intensity = .16 + .84 * Math.max(0, Math.sin(index * .43 - sceneTime * 1.7)) ** 7;
@@ -213,8 +212,7 @@ if (context) {
     render();
   }
 
-  shapeButtons.forEach((button, index) => button.addEventListener('click', () => selectShape(index)));
-  viewport.addEventListener('click', () => selectShape((activeShape + 1) % shapes.length));
+  shapeTrigger.addEventListener('click', cycleShape);
   viewport.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
     const bounds = viewport.getBoundingClientRect();
@@ -227,8 +225,7 @@ if (context) {
   document.addEventListener('visibilitychange', updateLoop);
   new ResizeObserver(resize).observe(viewport);
 
-  viewport.dataset.ready = '';
-  controls.hidden = false;
+  shapeTrigger.hidden = false;
   motionButton.hidden = false;
   resize();
   setPaused(paused);

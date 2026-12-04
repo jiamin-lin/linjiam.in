@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c16">
+  <meta name="description" content="Jamin Nova 的个人主页。关于云技术、AI 实验和独立游戏。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jamin Nova">
+  <meta property="og:description" content="云技术、AI 实验和独立游戏。">
+  <meta property="og:url" content="https://www.linjiam.in/">
+  <link rel="canonical" href="https://www.linjiam.in/">
+  <link rel="icon" href="/nova.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/orbit.js" defer></script>
+  <title>Jamin Nova</title>
+</head>
+<body>
+  <div class="site">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Jamin Nova 首页"><span class="brand-mark" aria-hidden="true"></span> LINJIAM.IN</a>
+      <nav aria-label="社交链接">
+        <a href="https://github.com/jiamin-lin">GitHub</a>
+        <a href="https://x.com/iamlinjm">X / Twitter</a>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="name">
+        <h1 id="name"><span>JAMIN</span> <span class="accent">NOVA<span class="name-dot">.</span></span></h1>
+        <p>我的兴趣在云技术、AI 实验和独立游戏之间来回切换。</p>
+      </section>
+
+      <section class="instrument" aria-label="交互式三维图形">
+        <div class="instrument-bar">
+          <span class="instrument-name" lang="en"><span class="signal" aria-hidden="true"></span> NOVA FIELD</span>
+          <button class="motion" type="button" hidden><span class="motion-icon" aria-hidden="true"></span><span class="motion-label">暂停动画</span></button>
+        </div>
+        <div class="viewport">
+          <div class="reticle" aria-hidden="true"></div>
+          <div class="crosshair" aria-hidden="true"></div>
+          <canvas class="field" aria-hidden="true"></canvas>
+          <span class="bracket bracket-top" aria-hidden="true"></span>
+          <span class="bracket bracket-bottom" aria-hidden="true"></span>
+          <span class="axis" aria-hidden="true"><i></i>X<i></i>Y</span>
+        </div>
+        <div class="instrument-controls" hidden>
+          <div class="shape-options" role="group" aria-label="图形形态">
+            <button type="button" aria-pressed="true">轨环</button>
+            <button type="button" aria-pressed="false">脉冲</button>
+            <button type="button" aria-pressed="false">晶体</button>
+          </div>
+          <span class="instrument-hint">点击图形切换</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><span>© Jamin Nova</span></footer>
+  </div>
+</body>
+</html>

@@ -1,5 +1,23 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "headers": []
+  "headers": [],
+  "rewrites": [
+    {
+      "source": "/ai-2026",
+      "destination": "/ai-2026/index.html"
+    },
+    {
+      "source": "/ai-2026/",
+      "destination": "/ai-2026/index.html"
+    },
+    {
+      "source": "/magpie-2026",
+      "destination": "/magpie-2026/index.html"
+    },
+    {
+      "source": "/magpie-2026/",
+      "destination": "/magpie-2026/index.html"
+    }
+  ]
 }
